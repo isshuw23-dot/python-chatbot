@@ -1,0 +1,73 @@
+[2026-06-08 14:31:52]
+[14:49]
+User: hello 
+Bot: Hello! How can I assist you today?
+--------------------------------------------------
+[14:49]
+User: give me the product details
+Bot: Sorry, I don't understand that question yet.
+--------------------------------------------------
+[14:49]
+User: give email id
+Bot: Sorry, I don't understand that question yet.
+--------------------------------------------------
+[14:49]
+User: delivery '
+Bot: Most deliveries take 3-5 business days.
+--------------------------------------------------
+[14:49]
+User: emailid
+Bot: Sorry, I don't understand that question yet.
+--------------------------------------------------
+[14:54]
+User: payment options
+Bot: We accept UPI, debit cards, credit cards, and net banking.
+--------------------------------------------------
+[14:54]
+User: refunds
+Bot: Refund requests are processed within 7 business days.
+--------------------------------------------------
+[14:54]
+User: servives
+Bot: Sorry, I don't understand that question yet.
+--------------------------------------------------
+[14:54]
+User: services
+Bot: We provide software development, AI solutions, and consulting services.
+--------------------------------------------------
+[14:55]
+User: hello
+Bot: Hello! How can I assist you today?
+--------------------------------------------------
+[18:48]
+User: price
+Bot: Our pricing details are available on the pricing page.
+--------------------------------------------------
+[18:48]
+User: what are your services 
+Bot: We provide software development, AI solutions, and consulting services.
+--------------------------------------------------
+[18:48]
+User: tell me more about delivery options
+Bot: Most deliveries take 3-5 business days.
+--------------------------------------------------
+[18:48]
+User: where is your location 
+Bot: We are located in Pune, Maharashtra.
+--------------------------------------------------
+[18:49]
+User: hello
+Bot: Hello! How can I assist you today?
+--------------------------------------------------
+[09:43]
+User: what services do you offer 
+Bot: We provide software development, AI solutions, and consulting services.
+--------------------------------------------------
+[09:43]
+User: contact info
+Bot: You can contact us at support@example.com.
+--------------------------------------------------
+[09:43]
+User: email 
+Bot: Sorry, I don't understand that question yet.
+--------------------------------------------------

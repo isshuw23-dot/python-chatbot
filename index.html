@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Support Bot</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chat-container{
+    width:500px;
+    height:700px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+}
+
+.header{
+    background:#4f46e5;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.status{
+    font-size:13px;
+    opacity:0.8;
+}
+
+#chatbox{
+    height:520px;
+    overflow-y:auto;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+.message{
+    margin-bottom:15px;
+}
+
+.user-message{
+    background:#4f46e5;
+    color:white;
+    padding:12px;
+    border-radius:15px;
+    max-width:80%;
+    margin-left:auto;
+}
+
+.bot-message{
+    background:white;
+    padding:12px;
+    border-radius:15px;
+    max-width:80%;
+    box-shadow:0px 2px 5px rgba(0,0,0,0.1);
+}
+
+.timestamp{
+    font-size:11px;
+    color:gray;
+    margin-top:4px;
+}
+
+.input-section{
+    display:flex;
+    padding:15px;
+    border-top:1px solid #ddd;
+}
+
+#userInput{
+    flex:1;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#4338ca;
+}
+
+.clear-btn{
+    background:#dc2626;
+}
+
+.clear-btn:hover{
+    background:#b91c1c;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+<h2>🤖 Smart Support Bot</h2>
+<div class="status">Online</div>
+</div>
+
+<div id="chatbox">
+
+<div class="bot-message">
+👋 Welcome to Smart Support Bot!
+
+<br><br>
+
+I can help you with:
+
+<ul style="margin-top:10px; margin-left:20px;">
+<li>💰 Pricing and costs</li>
+<li>🛠 Services offered</li>
+<li>📞 Contact information</li>
+<li>💳 Payment methods</li>
+<li>🚚 Delivery and shipping</li>
+<li>🔄 Refund and return policies</li>
+<li>📍 Office location</li>
+<li>⏰ Business hours</li>
+</ul>
+
+<br>
+
+Try asking:
+<br>
+• "What services do you offer?"
+<br>
+• "How can I contact you?"
+<br>
+• "What are your business hours?"
+<br>
+• "Do you accept UPI payments?"
+<br>
+• "Tell me about refunds"
+
+</div>
+
+</div>
+
+<div class="input-section">
+
+<input
+type="text"
+id="userInput"
+placeholder="Type your message...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+<button
+class="clear-btn"
+onclick="clearChat()">
+Clear
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let userText =
+document.getElementById("userInput").value;
+
+if(userText.trim() === ""){
+    return;
+}
+
+fetch("/get",{
+
+    method:"POST",
+
+    headers:{
+        "Content-Type":
+        "application/x-www-form-urlencoded"
+    },
+
+    body:"msg="+encodeURIComponent(userText)
+
+})
+
+.then(response => response.json())
+
+.then(data => {
+
+    let chatbox =
+    document.getElementById("chatbox");
+
+    chatbox.innerHTML += `
+
+    <div class="message">
+
+        <div class="user-message">
+            ${userText}
+        </div>
+
+        <div class="timestamp">
+            ${data.timestamp}
+        </div>
+
+    </div>
+
+    <div class="message">
+
+        <div class="bot-message">
+            ${data.response}
+        </div>
+
+        <div class="timestamp">
+            ${data.timestamp}
+        </div>
+
+    </div>
+    `;
+
+    document.getElementById("userInput").value="";
+
+    chatbox.scrollTop =
+    chatbox.scrollHeight;
+
+});
+
+}
+
+function clearChat(){
+
+document.getElementById("chatbox").innerHTML = `
+
+<div class="message">
+
+<div class="bot-message">
+Chat cleared. How can I help you?
+</div>
+
+<div class="timestamp">
+Now
+</div>
+
+</div>
+`;
+
+}
+
+document
+.getElementById("userInput")
+.addEventListener("keypress",
+
+function(event){
+
+if(event.key==="Enter"){
+sendMessage();
+}
+
+});
+
+</script>
+
+</body>
+</html>
